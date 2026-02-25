@@ -113,12 +113,8 @@ def run_weather_job():
 # =========================
 # HEALTH CHECK
 # =========================
-@app.get("/")
-def home():
-    return {"status": "running"}
 
-# =========================
-# CRON ENTRY POINT
-# =========================
-if __name__ == "__main__":
+@app.get("/run")
+def manual_run():
     run_weather_job()
+    return {"status": "sent"}
